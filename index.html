@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Destino Místico - Lecturas Profesionales</title>
+    <style>
+        /* --- ESTILOS CSS (El Diseño) --- */
+        :root {
+            --color-fondo: #1a0b2e; /* Morado oscuro profundo */
+            --color-cajas: #2a1545; /* Morado un poco más claro */
+            --color-texto: #e0dbe6; /* Blanco hueso */
+            --color-acento: #ffd700; /* Dorado */
+            --color-whatsapp: #25d366; /* Verde WhatsApp */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif; /* Fuente con estilo místico */
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER: Logo y Nombre --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 5%;
+            background-color: rgba(0,0,0,0.3);
+            position: absolute; /* Para que quede sobre el banner */
+            width: 90%;
+            z-index: 10;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            /* Reemplaza la URL por la de tu logo si tienes uno */
+            /* content: url('ruta/a/tu/logo.png'); */
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-acento);
+            margin: 0;
+        }
+
+        /* --- BANNER INTRODUCCIÓN --- */
+        .hero-banner {
+            /* Imagen de fondo de cartas (usamos una de stock gratuita) */
+            background-image: linear-gradient(rgba(26, 11, 46, 0.7), rgba(26, 11, 46, 0.9)), url('https://images.unsplash.com/photo-1515923256347-4951e28d094c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 20px 100px 20px;
+            text-align: center;
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+        }
+
+        .hero-banner p.intro-text {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* --- SECCIÓN DE 3 BOXES DE SERVICIOS --- */
+        .services-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .services-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--color-acento);
+        }
+
+        .boxes-container {
+            display: flex;
+            flex-wrap: wrap; /* Permite que bajen en celulares */
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-box {
+            background-color: var(--color-cajas);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 30px;
+            flex: 1 1 300px; /* Crecen y se encogen, base de 300px */
+            max-width: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-acento);
+        }
+
+        .service-box h3 {
+            font-size: 1.8rem;
+            color: var(--color-acento);
+            margin-top: 0;
+        }
+
+        .service-description {
+            text-align: left;
+            margin-bottom: 25px;
+            flex-grow: 1; /* Ocupa el espacio disponible */
+        }
+
+        .service-description ul {
+            padding-left: 20px;
+        }
+        
+        .service-description li {
+             margin-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        /* --- BOTÓN GENERAL --- */
+        .btn-main {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--color-acento);
+            color: var(--color-fondo);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-main:hover {
+            background-color: #fff;
+        }
+
+        /* --- BOTÓN FLOTANTE DE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #0d0517;
+            font-size: 0.9rem;
+        }
+
+        /* Ajuste para celulares pequeños */
+        @media (max-width: 768px) {
+            .hero-banner h1 { font-size: 2rem; }
+            .brand-name { font-size: 1.4rem; }
+            header { padding: 15px; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <h2 class="brand-name">Destino Místico Tarot</h2>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <h1>Encuentra las respuestas que buscas</h1>
+        <p class="intro-text">
+            Lecturas de tarot intuitivas y honestas para iluminar tu camino. 
+            Descubre qué te deparan los arcanos en el amor, el trabajo y tu crecimiento personal.
+            Tu destino está en las cartas.
+        </p>
+        <a href="#servicios" class="btn-main">Ver Lecturas Disponibles</a>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <h2 class="services-title">Elige tu Lectura</h2>
+        
+        <div class="boxes-container">
+            
+            <div class="service-box">
+                <h3>Lectura Exprés</h3>
+                <div class="service-description">
+                    <p>Ideal para una duda puntual que necesitas resolver rápidamente.</p>
+                    <ul>
+                        <li>Respuesta a 1 pregunta concreta.</li>
+                        <li>Tirada de 3 cartas.</li>
+                        <li>Entrega por audio de WhatsApp en 24hs.</li>
+                    </ul>
+                </div>
+                <span class="price-tag">$15 USD</span>
+                <a href="https://wa.me/TU_NUMERO_DE_WHATSAPP?text=Hola,%20me%20interesa%20la%20Lectura%20Exprés" class="btn-main" target="_blank">Solicitar</a>
+            </div>
+
+            <div class="service-box" style="border-color: var(--color-acento);">
+                <h3>Panorama General</h3>
+                <div class="service-description">
+                    <p>Un análisis completo de tu situación actual para tomar mejores decisiones.</p>
+                    <ul>
+                        <li>Análisis de Amor, Dinero y Salud.</li>
+                        <li>Tirada Cruz Celta (10 cartas).</li>
+                        <li>Video-llamada de 45 minutos.</li>
+                        <li>Consejo del oráculo final.</li>
+                    </ul>
+                </div>
+                 <span class="price-tag">$45 USD</span>
+                <a href="https://wa.me/TU_NUMERO_DE_WHATSAPP?text=Hola,%20me%20interesa%20el%20Panorama%20General" class="btn-main" target="_blank">Reservar Cita</a>
+            </div>
+
+            <div class="service-box">
+                <h3>Camino Evolutivo</h3>
+                <div class="service-description">
+                    <p>La sesión más profunda para transformar tu energía y proyectar tu año.</p>
+                    <ul>
+                        <li>Predicción a 12 meses (Rueda Astrológica).</li>
+                        <li>Preguntas ilimitadas durante la sesión.</li>
+                        <li>Video-llamada de 90 minutos.</li>
+                        <li>Ritual personalizado de limpieza energética.</li>
+                    </ul>
+                </div>
+                 <span class="price-tag">$90 USD</span>
+                <a href="https://wa.me/TU_NUMERO_DE_WHATSAPP?text=Hola,%20me%20interesa%20el%20Camino%20Evolutivo" class="btn-main" target="_blank">Quiero Todo</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Destino Místico Tarot. Todas las lecturas son confidenciales.</p>
+    </footer>
+
+    <a href="https://wa.me/TU_NUMERO_DE_WHATSAPP?text=Hola!%20Vengo%20de%20tu%20landing%20page%20y%20tengo%20una%20consulta." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
